@@ -223,11 +223,12 @@
 
   @media (max-width: 900px) {
     .footer-grid {
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 1.25rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
     }
 
     .footer-brand {
+      grid-column: 1 / -1;
       gap: 0.5rem;
     }
 
