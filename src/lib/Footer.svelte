@@ -1,24 +1,5 @@
 <script>
   import logo from "./assets/logos/capture-codes-full-line-logo.svg";
-  import { BREVO_ACTION, subscribeToNewsletter } from "./brevo.js";
-
-  let status = $state("idle"); // idle | sending | success | error
-  let message = $state("");
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-
-    status = "sending";
-    try {
-      message = await subscribeToNewsletter(form);
-      status = "success";
-      form.reset();
-    } catch (error) {
-      message = error.message;
-      status = "error";
-    }
-  }
 </script>
 
 <footer>
@@ -31,58 +12,27 @@
         <p class="footer-tagline">
           Easily share photos & videos <br />without contact details
         </p>
-
-        <p>
-          <a href="mailto:hello@capture.codes" class="footer-email"
-            >hello@capture.codes</a
-          >
-        </p>
       </div>
 
-      <div class="footer-col footer-newsletter">
-        <div class="footer-newsletter-card">
-          <h4 class="footer-col-title">Newsletter</h4>
-          <p class="footer-newsletter-label">
-            Signup to be notified when we launch
+      <div class="footer-col footer-contact">
+        <div class="footer-contact-card">
+          <h4 class="footer-col-title">Get in touch</h4>
+          <p class="footer-contact-label">
+            Questions or want early access? Drop us an email.
           </p>
-          <form
-            class="footer-newsletter-form"
-            method="POST"
-            action={BREVO_ACTION}
-            onsubmit={handleSubmit}
-          >
-            <input
-              type="email"
-              name="EMAIL"
-              placeholder="Enter your email"
-              autocomplete="email"
-              aria-label="Email address"
-              required
-            />
-            <!-- Brevo spam trap: must stay present and empty -->
-            <input
-              type="text"
-              name="email_address_check"
-              value=""
-              class="newsletter-honeypot"
-              tabindex="-1"
-              autocomplete="off"
+          <a class="footer-contact-email" href="mailto:hello@capture.codes">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
               aria-hidden="true"
-            />
-            <input type="hidden" name="locale" value="en" />
-            <button type="submit" disabled={status === "sending"}>
-              {status === "sending" ? "Sending…" : "Submit"}
-            </button>
-          </form>
-          {#if status === "success" || status === "error"}
-            <p
-              class="newsletter-message"
-              class:is-error={status === "error"}
-              role={status === "error" ? "alert" : "status"}
             >
-              {message}
-            </p>
-          {/if}
+              <path
+                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
+              />
+            </svg>
+            hello@capture.codes
+          </a>
         </div>
       </div>
 
@@ -153,17 +103,6 @@
     line-height: 1.6;
   }
 
-  .footer-email {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.65);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .footer-email:hover {
-    color: rgba(255, 255, 255, 0.9);
-  }
-
   .footer-col {
     display: flex;
     flex-direction: column;
@@ -203,15 +142,16 @@
     color: #f5c542;
   }
 
-  .footer-newsletter {
+  .footer-contact {
     gap: 0.6rem;
   }
 
-  .footer-newsletter .footer-col-title {
+  .footer-contact .footer-col-title {
     text-align: center;
   }
 
-  .footer-newsletter-card {
+  .footer-contact-card {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
@@ -226,95 +166,48 @@
     margin: 1rem;
   }
 
-  .footer-newsletter-label {
+  .footer-contact-label {
     font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.65);
     margin: 0;
     text-align: center;
+    line-height: 1.5;
   }
 
-  .footer-newsletter-form {
-    display: flex;
+  .footer-contact-email {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     margin-top: 0.25rem;
-    padding: 0 2rem;
-  }
-
-  .newsletter-honeypot {
-    display: none;
-  }
-
-  .newsletter-message {
-    margin: 0;
-    padding: 0.5rem 0.65rem;
-    border-radius: 6px;
-    background: #e7faf0;
-    color: #085229;
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
-
-  .newsletter-message.is-error {
-    background: #ffeded;
-    color: #661d1d;
-  }
-
-  .footer-newsletter-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-    font-family: inherit;
-    font-size: 0.9rem;
-    outline: none;
-    box-shadow: none;
-    transition:
-      border-color 0.2s,
-      background 0.2s;
-  }
-
-  .footer-newsletter-form input::placeholder {
-    color: rgba(255, 255, 255, 0.45);
-  }
-
-  .footer-newsletter-form input:focus {
-    border-color: #f5c542;
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .footer-newsletter-form button {
     padding: 0.7rem 1.25rem;
-    border: none;
     border-radius: 8px;
     background: #f5c542;
     color: #331153;
-    font-family: inherit;
     font-size: 0.9rem;
     font-weight: 700;
     line-height: 1.2;
-    cursor: pointer;
-    white-space: nowrap;
+    text-decoration: none;
+    overflow-wrap: anywhere;
     transition:
       background 0.2s,
       transform 0.1s;
   }
 
-  .footer-newsletter-form button:hover {
+  .footer-contact-email svg {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+  }
+
+  .footer-contact-email:hover {
     background: #ffd763;
     transform: translateY(-1px);
   }
 
-  .footer-newsletter-form button:active {
+  .footer-contact-email:active {
     transform: translateY(0);
-  }
-
-  .footer-newsletter-form button:disabled {
-    opacity: 0.75;
-    cursor: default;
-    transform: none;
   }
 
   .footer-bottom {
@@ -347,10 +240,6 @@
       max-width: none;
     }
 
-    .footer-email {
-      font-size: 0.8rem;
-    }
-
     .footer-col {
       gap: 0.6rem;
     }
@@ -363,26 +252,20 @@
       font-size: 0.85rem;
     }
 
-    .footer-newsletter-card {
+    .footer-contact-card {
       margin: 0.5rem;
       padding: 1rem;
       gap: 0.5rem;
     }
 
-    .footer-newsletter-label {
+    .footer-contact-label {
       font-size: 0.8rem;
     }
 
-    .footer-newsletter-form {
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-top: 0;
-      padding: 0;
-    }
-
-    .footer-newsletter-form button {
+    .footer-contact-email {
       width: 100%;
       padding: 0.6rem 1rem;
+      font-size: 0.85rem;
     }
   }
 
@@ -401,22 +284,14 @@
       text-align: center;
     }
 
-    .footer-newsletter {
+    .footer-contact {
       align-items: center;
       text-align: center;
     }
 
-    .footer-newsletter-card {
+    .footer-contact-card {
       width: auto;
       align-self: stretch;
-    }
-
-    .footer-newsletter-form {
-      flex-direction: column;
-    }
-
-    .footer-newsletter-form button {
-      width: 100%;
     }
   }
 </style>

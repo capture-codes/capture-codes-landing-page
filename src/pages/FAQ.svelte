@@ -57,8 +57,9 @@
         <div class="faq-item">
           <h3>When will Capture Codes launch?</h3>
           <p>
-            We're currently in development. Sign up to our newsletter to be the
-            first to know when we launch!
+            We're currently in development. Email us at
+            <a href="mailto:hello@capture.codes">hello@capture.codes</a> to be
+            the first to know when we launch!
           </p>
         </div>
         <div class="faq-item">
@@ -254,6 +255,16 @@
     font-size: 0.95rem;
     line-height: 1.7;
     color: rgba(255, 255, 255, 0.9);
+  }
+
+  .faq-item a {
+    color: #f5c542;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+
+  .faq-item a:hover {
+    color: #ffd763;
   }
 
   /* ── Content section ── */

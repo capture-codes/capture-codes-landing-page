@@ -9,29 +9,9 @@
   import linkedCameraIcon from "../lib/assets/icons/decorative/linked-camera-icon.svg";
   import cinemaIcon from "../lib/assets/icons/decorative/cinema-icon.svg";
   import imageIcon from "../lib/assets/icons/decorative/imge-icon.svg";
-  import garethGriffiths from "../lib/assets/images/gareth-griffiths.jpg";
   import Footer from "../lib/Footer.svelte";
   import PieMenu from "../lib/PieMenu.svelte";
   import DemoSection from "../lib/DemoSection.svelte";
-  import { BREVO_ACTION, subscribeToNewsletter } from "../lib/brevo.js";
-
-  let status = $state("idle"); // idle | sending | success | error
-  let message = $state("");
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-
-    status = "sending";
-    try {
-      message = await subscribeToNewsletter(form);
-      status = "success";
-      form.reset();
-    } catch (error) {
-      message = error.message;
-      status = "error";
-    }
-  }
 </script>
 
 <PieMenu />
@@ -45,49 +25,26 @@
       <h1 class="hero-heading">Send photos & videos without contact details</h1>
     </div>
 
-    <!-- Brevo newsletter form -->
-    <div class="hero-newsletter">
+    <!-- Email call to action -->
+    <div class="hero-cta">
       <div class="hero-cta-col">
         <h3>Ready to simplify your event media?</h3>
-        <p class="hero-cta-label">Signup to be notified when we launch</p>
-        <form
-          class="hero-cta-form"
-          method="POST"
-          action={BREVO_ACTION}
-          onsubmit={handleSubmit}
-        >
-          <input
-            type="email"
-            name="EMAIL"
-            placeholder="Enter your email"
-            autocomplete="email"
-            aria-label="Email address"
-            required
-          />
-          <!-- Brevo spam trap: must stay present and empty -->
-          <input
-            type="text"
-            name="email_address_check"
-            value=""
-            class="newsletter-honeypot"
-            tabindex="-1"
-            autocomplete="off"
+        <p class="hero-cta-label">
+          Email us to be the first to know when we launch.
+        </p>
+        <a class="hero-cta-mail" href="mailto:hello@capture.codes">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
             aria-hidden="true"
-          />
-          <input type="hidden" name="locale" value="en" />
-          <button type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending…" : "Subscribe"}
-          </button>
-        </form>
-        {#if status === "success" || status === "error"}
-          <p
-            class="newsletter-message"
-            class:is-error={status === "error"}
-            role={status === "error" ? "alert" : "status"}
           >
-            {message}
-          </p>
-        {/if}
+            <path
+              d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
+            />
+          </svg>
+          hello@capture.codes
+        </a>
       </div>
     </div>
   </section>
@@ -214,40 +171,6 @@
         <a class="contact-email" href="mailto:hello@capture.codes"
           >hello@capture.codes</a
         >
-      </div>
-
-      <div class="contact-card founder">
-        <img
-          class="founder-photo"
-          src={garethGriffiths}
-          alt="Gareth Griffiths, founder of Capture Codes"
-        />
-        <h3>Meet the founder</h3>
-        <p class="founder-bio">
-          Capture Codes was founded by Gareth Griffiths to make event media
-          delivery effortless. If you'd like to chat about the product or
-          partner on an event, connect with Gareth on LinkedIn.
-        </p>
-        <a
-          class="founder-linkedin"
-          href="https://www.linkedin.com/in/gngriffiths/"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-            />
-          </svg>
-          Connect on LinkedIn
-        </a>
       </div>
     </div>
   </section>
@@ -504,8 +427,8 @@
     }
   }
 
-  /* ── Hero newsletter ── */
-  .hero-newsletter {
+  /* ── Hero call to action ── */
+  .hero-cta {
     position: relative;
     z-index: 2;
     width: 100%;
@@ -542,57 +465,13 @@
     color: rgba(255, 255, 255, 0.9);
   }
 
-  .hero-cta-form {
-    display: flex;
-    align-items: flex-start;
+  .hero-cta-mail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-    width: 100%;
-  }
-
-  .newsletter-honeypot {
-    display: none;
-  }
-
-  .newsletter-message {
-    padding: 0.55rem 0.7rem;
-    border-radius: 8px;
-    background: #e7faf0;
-    color: #085229;
-    font-size: 0.9rem;
-    line-height: 1.4;
-  }
-
-  .newsletter-message.is-error {
-    background: #ffeded;
-    color: #661d1d;
-  }
-
-  .hero-cta-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 0.75rem 1rem;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.95);
-    font-family: inherit;
-    font-size: 1rem;
-    color: #1a1a2e;
-    outline: none;
-    box-shadow: none;
-    transition: border-color 0.2s;
-  }
-
-  .hero-cta-form input::placeholder {
-    color: #8b8b9e;
-  }
-
-  .hero-cta-form input:focus {
-    border-color: #fff;
-  }
-
-  .hero-cta-form button {
+    margin-top: 0.4rem;
     padding: 0.75rem 1.5rem;
-    border: none;
     border-radius: 8px;
     background: #1a1a2e;
     color: #fff;
@@ -600,35 +479,32 @@
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
-    cursor: pointer;
-    white-space: nowrap;
+    text-decoration: none;
+    overflow-wrap: anywhere;
     transition:
       background 0.2s,
       transform 0.1s;
   }
 
-  .hero-cta-form button:hover {
+  .hero-cta-mail svg {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+  }
+
+  .hero-cta-mail:hover {
     background: #333;
     transform: translateY(-1px);
   }
 
-  .hero-cta-form button:active {
+  .hero-cta-mail:active {
     transform: translateY(0);
   }
 
-  .hero-cta-form button:disabled {
-    opacity: 0.75;
-    cursor: default;
-    transform: none;
-  }
-
   @media (max-width: 480px) {
-    .hero-cta-form {
-      flex-direction: column;
-    }
-
-    .hero-cta-form button {
+    .hero-cta-mail {
       width: 100%;
+      font-size: 0.95rem;
     }
   }
 
@@ -750,9 +626,9 @@
 
   .contact-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 2.5rem;
-    max-width: 1000px;
+    max-width: 640px;
     margin: 0 auto;
   }
 
@@ -764,13 +640,12 @@
     padding: 2.75rem;
   }
 
-  /* ── Contact info (email side) ── */
+  /* ── Contact info (email) ── */
   .contact-info {
     display: flex;
     flex-direction: column;
-    justify-content: top;
     align-items: center;
-    text-align: justify;
+    text-align: center;
   }
 
   .contact-icon {
@@ -815,70 +690,5 @@
     font-size: 0.9rem;
     color: rgba(26, 26, 46, 0.5);
     margin: 1.25rem 0 0 0;
-  }
-
-  /* ── Founder ── */
-  .founder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .founder h3 {
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #393d6c;
-    margin-bottom: 1.25rem;
-  }
-
-  .founder-photo {
-    display: block;
-    width: 140px;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin: 0 auto 1.25rem auto;
-  }
-
-  .founder-bio {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: rgba(26, 26, 46, 0.7);
-    margin: 0 auto 1.5rem auto;
-    max-width: 400px;
-    text-align: justify;
-  }
-
-  .founder-linkedin {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    background: #0a66c2;
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-      background 0.2s,
-      transform 0.1s;
-  }
-
-  .founder-linkedin:hover {
-    background: #0a55a3;
-    transform: translateY(-1px);
-  }
-
-  .founder-linkedin:active {
-    transform: translateY(0);
-  }
-
-  @media (max-width: 768px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-    }
   }
 </style>
